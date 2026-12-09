@@ -1,6 +1,7 @@
 import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
+import authRoutes from './routes/auth.routes';
 
 dotenv.config();
 
@@ -9,6 +10,8 @@ const PORT = process.env.PORT || 4000;
 
 app.use(cors());
 app.use(express.json()); // แปลง JSON body ที่ส่งมาให้เป็น req.body
+
+app.use('/api/auth', authRoutes);
 
 // Health check route ไว้เช็กว่าเซิร์ฟเวอร์ทำงานปกติ
 app.get('/api/health', (_req, res) => {
